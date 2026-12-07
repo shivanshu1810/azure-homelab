@@ -1,77 +1,65 @@
 # Azure Cloud Portfolio
 
-My own small cloud project. It is a portfolio website that runs on Microsoft Azure.
-Every time someone opens the page, a visitor counter goes up by 1. The count is saved in a real cloud database.
+I built this project to show my Azure cloud skills from my AZ-900 certification.
+It is my own portfolio website with a live visitor counter that runs on Microsoft Azure.
 
-Live site: (add your Azure link here after you deploy)
+## What I built
 
-## How it works
+- **My portfolio web page** - I wrote it in HTML and CSS. It shows my name, my role and my links.
+- **A visitor counter** - every time someone opens my page, the counter goes up by 1 and the number stays saved even after the page closes.
+- **A cloud function** - I wrote a small Python program that runs on Azure Functions. It reads the count, adds 1, saves it and sends the new number back to my page.
+- **A cloud database** - I used Azure Cosmos DB to store the visitor count.
+- **Automatic deployment** - my site is connected to this GitHub repo, so when I push a change, GitHub Actions deploys it for me.
+
+## How my project works
 
 ```
-Visitor opens the website
+Visitor opens my website
         |
         v
-Azure Static Web App  (the web page)
+Azure Static Web App  (my web page)
         |
         v
-Azure Function  (small Python code in the cloud)
+Azure Function  (my Python code)
         |
         v
-Cosmos DB  (saves the visitor count)
+Cosmos DB  (where my counter is saved)
 ```
-
-1. The web page asks the cloud for the visitor count.
-2. The Azure Function reads the count from Cosmos DB.
-3. It adds 1, saves it back, and sends the new number to the page.
-4. The page shows the number.
 
 ## What I used
 
-| Part | Azure service |
+| Part of my project | What I used |
 | --- | --- |
-| Website | Azure Static Web Apps (free plan) |
-| Code in the cloud | Azure Functions (Python) |
-| Database | Azure Cosmos DB (free tier) |
-| Code hosting | GitHub |
-| Auto deploy | GitHub Actions (Azure sets this up for you) |
+| My web page | HTML, CSS, JavaScript |
+| My hosting | Azure Static Web Apps |
+| My cloud code | Azure Functions with Python |
+| My database | Azure Cosmos DB |
+| My code hosting | GitHub |
+| My deployment | GitHub Actions |
 
-## Files in this project
+## Files in my project
 
 ```
 azure-cloud-portfolio/
 |-- frontend/
-|   |-- index.html        the portfolio page
-|   `-- style.css         the page design
+|   |-- index.html        my portfolio page
+|   `-- style.css         my page design
 |-- api/
 |   |-- GetVisitorCount/
-|   |   |-- __init__.py   the counter code
-|   |   `-- function.json connects the code to Cosmos DB
+|   |   |-- __init__.py   my counter code
+|   |   `-- function.json my function settings for Cosmos DB
 |   |-- requirements.txt
 |   `-- host.json
 `-- staticwebapp.config.json
 ```
 
-## How to deploy (one time, about 20 minutes)
+## Skills this project shows
 
-1. In the Azure Portal, create a Cosmos DB account (free tier).
-   Make a database called `portfolio` and a container called `visitors`.
-   Partition key: `/id`.
-2. Create a Static Web App in the Azure Portal and connect this GitHub repo.
-   - App location: `frontend`
-   - Api location: `api`
-   - Output location: leave blank
-3. In the Static Web App settings, add one app setting:
-   `CosmosDbConnectionString` = your Cosmos DB connection string (from the Keys page).
-4. Push any change to GitHub. GitHub Actions deploys the site for you.
-5. Open your site link. The visitor counter should go up every time you refresh.
-
-## What this project shows
-
-- I can put a website on Azure.
-- I can run code in the cloud with Azure Functions.
-- I can save data in Cosmos DB.
-- I can deploy with GitHub and GitHub Actions.
-- This matches my AZ-900 certification (Microsoft Azure Fundamentals).
+- I can put a website on Microsoft Azure.
+- I can write code that runs in the cloud with Azure Functions.
+- I can store data in Azure Cosmos DB.
+- I can connect GitHub to Azure and deploy with GitHub Actions.
+- This project matches my AZ-900 - Microsoft Azure Fundamentals certification.
 
 ## Author
 
