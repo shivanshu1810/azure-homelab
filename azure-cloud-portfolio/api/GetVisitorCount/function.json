@@ -1,0 +1,8 @@
+{
+  "bindings": [
+    { "authLevel": "anonymous", "type": "httpTrigger", "direction": "in", "name": "req", "methods": ["get"] },
+    { "type": "http", "direction": "out", "name": "$return" },
+    { "name": "counter_in", "type": "cosmosDB", "direction": "in", "connectionStringSetting": "CosmosDbConnectionString", "databaseName": "portfolio", "containerName": "visitors", "sqlQuery": "SELECT * FROM c WHERE c.id = 'visitor-count'" },
+    { "name": "counter_out", "type": "cosmosDB", "direction": "out", "connectionStringSetting": "CosmosDbConnectionString", "databaseName": "portfolio", "containerName": "visitors" }
+  ]
+}

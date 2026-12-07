@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivanshu Sharma - Azure Cloud Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Shivanshu "Shiv" Sharma</h1>
+    <p class="role">IT Support | Service Desk | Junior Cloud</p>
+    <p>I am an IT support analyst from Ontario, Canada. I hold the Microsoft AZ-900 Azure Fundamentals certification. This page runs on Microsoft Azure.</p>
+    <p class="counter">You are visitor number <span id="count">...</span></p>
+    <p>
+      <a href="https://github.com/shivanshu1810">GitHub</a> |
+      <a href="https://www.linkedin.com/in/shivanshusharma1810">LinkedIn</a> |
+      <a href="https://sharmashivanshu.com/portfolio">My Portfolio</a>
+    </p>
+  </main>
+<script>
+  fetch('/api/GetVisitorCount')
+    .then(function (r) { return r.json(); })
+    .then(function (data) { document.getElementById('count').textContent = data.count; })
+    .catch(function () { document.getElementById('count').textContent = '(counter offline)'; });
+</script>
+</body>
+</html>
