@@ -1,4 +1,4 @@
-# Azure Cloud Portfolio - Easy Version
+# Azure Cloud Portfolio
 
 My own small cloud project. It is a portfolio website that runs on Microsoft Azure.
 Every time someone opens the page, a visitor counter goes up by 1. The count is saved in a real cloud database.
